@@ -70,3 +70,23 @@ end)
 
 -- If performing an operation that would fail due to unsaved changes in the buffer (like `:q`), instead raise a dialog asking if you wish to save the current file(s)
 vim.o.confirm = true
+
+-- Render closed folds as full-width divider w/ line count & enclosing function/class of line below it
+---- Runs once per fold; v:lua.function() can only see global/module functions, so this goes on _G
+function _G.fold_text()
+    local label = (vim.v.foldend - vim.v.foldstart + 1) .. " lines "
+    local ok, node = pcall(vim.treesitter.get_node, { pos = { vim.v.foldend, 0 } })
+    while ok and node do
+        local kind = node:type()
+        -- Each TS grammar names these differently => match on parts of names covers ~all
+        if (kind:find("function") or kind:find("method") or kind:find("class")) and not kind:find("call") then
+            label = label .. "· " .. vim.trim(vim.fn.getline(node:start() + 1)) .. " "
+            break
+        end
+        node = node:parent()
+    end
+    -- Specify highlight groups
+    return { { "──────────── ", "Folded" }, { label, "FoldedLabel" } }
+end
+vim.opt.foldtext = "v:lua.fold_text()"
+vim.opt.fillchars:append({ fold = "─" })
