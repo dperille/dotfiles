@@ -93,7 +93,7 @@ return {
             end, { desc = "[G]it diffview [Q]uit (all views)" })
 
             -- Add ability to open diffview from branch's merge-base with master
-            vim.keymap.set("n", "<leader>gr", ":DiffviewOpen master...HEAD<CR>",
+            vim.keymap.set("n", "<leader>gr", ":DiffviewOpen origin/master...HEAD<CR>",
                 { desc = "[G]it [R]eview branch from merge-base" })
 
             -- Actual diff keymaps are same as Vimdiff - right side is source file buffer on disk
