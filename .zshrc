@@ -7,6 +7,11 @@ alias gr="git restore"
 alias grs="git restore --staged"
 alias gs="git status"
 
+alias gw="git worktree"
+alias gwl="git worktree list"
+alias gwr="git worktree remove"
+alias gwa="git worktree add"
+
 PROMPT='%(?.%F{green}✓.%F{red}?%?)%f %B%F{243}%2~%f%b %# '
 
 # Vi-style editing in terminal
