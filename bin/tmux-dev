@@ -2,27 +2,35 @@
 # Build the standard dev layout in the current tmux window:
 #
 #   +----------+---------------+
-#   | claude   |               |
+#   | command  |               |
 #   +----------+    nvim .     |
 #   | shell    |               |
 #   +----------+---------------+
 #
-# Usage: tmux-dev [dir]
-#   dir   target directory for all three panes (default: cwd)
+# Usage: tmux-dev [-d dir] [command...]
+#   -d dir     target directory for all three panes (default: cwd)
+#   command    everything after the options runs in the top-left pane
 
-# -e exits immediately if any non-zero statuses, -t makes unset variables error
+# -e exits immediately on any non-zero status, -u makes unset variables error
 set -eu
 
 RIGHT_WIDTH=60%
 BOTTOM_HEIGHT=30%
 
-if [ "$#" -gt 1 ]; then
-    echo "tmux-dev: too many arguments" >&2
-    exit 1
-fi
+dir=$PWD
 
-# First arg is target dir, or fallback is cwd if none provided
-dir=${1:-$PWD}
+while getopts "d:" opt; do
+    case "$opt" in
+        d) dir=$OPTARG ;;
+        *) echo "usage: tmux-dev [-d dir] [command...]" >&2; exit 1 ;;
+    esac
+done
+shift $((OPTIND - 1))
+
+# Everything remaining is the top-left command
+if [ "$#" -gt 0 ]; then
+    cmd="$*"
+fi
 
 if [ ! -d "$dir" ]; then
     echo "tmux-dev: not a directory: $dir" >&2
@@ -53,6 +61,8 @@ right=$(tmux split-window -h -l "$RIGHT_WIDTH" -c "$dir" -t "$left" -P -F '#{pan
 tmux split-window -v -l "$BOTTOM_HEIGHT" -c "$dir" -t "$left"
 
 # Starting commands for each pane
-tmux send-keys -t "$left" 'claude' C-m
+if [ -n "$cmd" ]; then
+    tmux send-keys -t "$left" "$cmd" C-m
+fi
 tmux send-keys -t "$right" 'nvim .' C-m
 tmux select-pane -t "$right"
