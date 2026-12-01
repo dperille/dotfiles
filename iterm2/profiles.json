@@ -1,0 +1,15 @@
+{
+  "Profiles" : [
+    {
+      "Use Separate Colors for Light and Dark Mode" : true,
+      "Normal Font" : "HackNFM-Regular 12",
+      "Non Ascii Font" : "HackNFM-Regular 12",
+      "Vertical Spacing" : 1.15,
+      "Use Non-ASCII Font" : true,
+      "Mouse Reporting" : true,
+      "Rewritable" : true,
+      "Name" : "Default",
+      "Guid" : "7f66e437-13fc-4d17-a645-f03a8a376abb"
+    }
+  ]
+}
