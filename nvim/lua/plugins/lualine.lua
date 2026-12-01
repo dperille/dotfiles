@@ -57,11 +57,8 @@ return {
                     "%=", -- used to center the LSP status
                     { lsp_status, icon = ' LSP:', color = { fg = '#ffffff' }, separator = { left = '', right = '' } },
                 },
-                -- file encoding and type
-                lualine_x = {
-                    "encoding",
-                    { "fileformat", icons_enabled = false, fmt = string.upper },
-                    "filetype" },
+                -- file type
+                lualine_x = { "filetype" },
                 -- display where cursor is in the file
                 lualine_y = { "progress" },
                 -- display exact cursor location
