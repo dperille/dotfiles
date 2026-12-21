@@ -1,15 +1,20 @@
 {
   "Profiles" : [
     {
+      "Name" : "Default",
+      "Guid" : "7f66e437-13fc-4d17-a645-f03a8a376abb",
+
       "Use Separate Colors for Light and Dark Mode" : true,
       "Normal Font" : "HackNFM-Regular 12",
       "Non Ascii Font" : "HackNFM-Regular 12",
       "Vertical Spacing" : 1.15,
       "Use Non-ASCII Font" : true,
+
       "Mouse Reporting" : true,
       "Rewritable": false,
-      "Name" : "Default",
-      "Guid" : "7f66e437-13fc-4d17-a645-f03a8a376abb"
+
+      "Custom Command": "Yes",
+      "Command": "/opt/homebrew/bin/tmux new -A -s main"
     }
   ]
 }
