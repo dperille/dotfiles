@@ -10,7 +10,7 @@ vim.opt.hlsearch = true
 vim.opt.incsearch = true
 
 
----- Left column & similar settings
+---- Line display format
 -- Show absolute number on current line & relative for all others
 vim.opt.number = true
 vim.opt.relativenumber = true
@@ -30,8 +30,10 @@ vim.opt.sidescrolloff = 8
 -- Highlight current line
 vim.opt.cursorline = true
 
--- Display line as single line
-vim.opt.wrap = false
+-- Wrap long lines to fit the window + don't break inside words + match indent on wrap
+vim.opt.wrap = true
+vim.opt.linebreak = true
+vim.opt.breakindent = true
 
 
 ---- Tab spacing behavior
