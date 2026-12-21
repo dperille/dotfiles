@@ -19,4 +19,11 @@ return {
             vim.api.nvim_set_hl(0, 'NormalFloat', { bg = '#37124a' })
         end
     },
+    {
+        "xiyaowong/transparent.nvim",
+        lazy = false,
+        config = function()
+            require("transparent").setup({})
+        end
+    }
 }

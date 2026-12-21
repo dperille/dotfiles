@@ -14,7 +14,11 @@
       "Rewritable": false,
 
       "Custom Command": "Yes",
-      "Command": "/opt/homebrew/bin/tmux new -A -s main"
+      "Command": "/opt/homebrew/bin/tmux new -A -s main",
+
+      "Background Image Location": "/Users/danny/Downloads/clay-banks-u27Rrbs9Dwc-unsplash.jpg",
+      "Background Image Mode": 2,
+      "Blend": 0.20
     }
   ]
 }
